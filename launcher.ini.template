@@ -1,0 +1,16 @@
+ambient=0.8
+display=fullscreen
+dlss=balanced
+extra=VICTORY_RESIDENCY_LIMITED=1\nVICTORY_BUFFERS_AHEAD=1024\nVICTORY_LATE_WAIT_LISTS=512\nVICTORY_THIN_THREADS=4\nVICTORY_WIDE_THREADS=6\nVICTORY_UNDER_THREADS=4\nVICTORY_VIEW_THREADS=4
+fps=title
+framegen=0
+game_exe=
+log=warn
+priority=high
+recommended_asked=1
+resolution=1080
+shortcut_made=0
+streamline_dir=
+textures=auto
+vram=auto
+water=light
