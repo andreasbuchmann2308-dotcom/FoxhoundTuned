@@ -1,7 +1,7 @@
-ambient=0.8
+﻿ambient=0.8
 display=fullscreen
-dlss=balanced
-extra=VICTORY_RESIDENCY_LIMITED=1\nVICTORY_BUFFERS_AHEAD=1024\nVICTORY_LATE_WAIT_LISTS=512\nVICTORY_THIN_THREADS=4\nVICTORY_WIDE_THREADS=6\nVICTORY_UNDER_THREADS=4\nVICTORY_VIEW_THREADS=4
+dlss=performance
+extra=VICTORY_SEND_WB=1\nVICTORY_RESIDENCY_LIMITED=1\nVICTORY_STREAMLINE_PRESENT=1\nVICTORY_AMBIENT_SHADE=0,0.6\nVICTORY_DSTORAGE_WORKERS=8\nVICTORY_BUFFERS_AHEAD=1024\nVICTORY_LATE_WAIT_LISTS=512\nVICTORY_THIN_THREADS=8\nVICTORY_WIDE_THREADS=6\nVICTORY_UNDER_THREADS=8\nVICTORY_VIEW_THREADS=6
 fps=title
 framegen=0
 game_exe=
@@ -9,8 +9,9 @@ log=warn
 priority=high
 recommended_asked=1
 resolution=1080
-shortcut_made=0
+shader_total=25765
+shortcut_made=1
 streamline_dir=
 textures=auto
-vram=auto
-water=light
+vram=6.5
+water=nopatches

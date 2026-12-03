@@ -451,8 +451,8 @@ namespace Foxhound
                     new string[] { "1080p class: Series S profile (lightest)", "1440p: Series X profile (tested)", "4K: Series X profile" },
                     "The console profile the title is told it runs on, and its output size. Series S: the title's own low-resolution scene (1080p output), the lightest on the card's memory; for cards under 12 GB, with DLSS and Frame Generation as on Series X. 1440p on the Series X profile is the tested choice. 4K is the profile's stock output (scene 1440p unless DLSS sets it)."),
                 new Opt("dlss", "DLSS", false, "balanced",
-                    new string[] { "off", "dlaa", "quality", "balanced", "performance" },
-                    new string[] { "Off (the title's own upscaling)", "DLAA (scene at full size)", "Quality (scene at 67%)", "Balanced (scene at 58%)", "Performance (scene at 50%)" },
+                    new string[] { "off", "dlaa", "quality", "balanced", "performance", "ultraperformance" },
+                    new string[] { "Off (the title's own upscaling)", "DLAA (scene at full size)", "Quality (scene at 67%)", "Balanced (scene at 58%)", "Performance (scene at 50%)", "Ultra Performance (scene at 33%)" },
                     "NVIDIA RTX cards, both profiles (on Series S it takes the place of the title's own upscaling to 1080p). Needs the folder of NVIDIA's Streamline SDK (set above; NVIDIA's licence does not let it be shipped here). A smaller scene is less work for the card; where the processor is the limit it changes nothing."),
                 new Opt("framegen", "Frame Generation", false, "0",
                     card.Rtx50 ? new string[] { "0", "1", "3", "4", "fsr", "lossless" } : new string[] { "0", "1", "fsr", "lossless" },
@@ -468,8 +468,8 @@ namespace Foxhound
                     new string[] { "Fullscreen (borderless, fills the monitor)", "Borderless window", "Window with a title bar (shows fps)" },
                     "How the game's window is shown (the game sets it when it starts). Exclusive fullscreen is not available."),
                 new Opt("vram", "VRAM limit", false, "auto",
-                    new string[] { "auto", "6", "8", "10", "12", "16", "20", "24" },
-                    new string[] { "Auto (what Windows gives; card: " + cardText + ")", "6 GB", "8 GB", "10 GB", "12 GB", "16 GB", "20 GB", "24 GB" },
+                    new string[] { "auto", "6", "6.5", "8", "10", "12", "16", "20", "24" },
+                    new string[] { "Auto (what Windows gives; card: " + cardText + ")", "6 GB", "6.5 GB", "8 GB", "10 GB", "12 GB", "16 GB", "20 GB", "24 GB" },
                     "The most of the card's memory the layer plans with. Auto: the budget Windows reports. A lower limit leaves memory to other programs and keeps a small card from overflowing into the PC's memory (which is slow). The tested setup uses 11.6 GB at 1440p; under 12 GB choose the Series S profile."),
                 new Opt("textures", "Texture loading", false, "auto",
                     new string[] { "auto", "sharp", "ondemand" },
@@ -592,7 +592,7 @@ namespace Foxhound
                 }
             }
             double limit;
-            if (double.TryParse(s.Get("vram", "auto"), out limit)) env["VICTORY_VRAM_BUDGET_MB"] = ((int)(limit * 1024)).ToString();
+            if (double.TryParse(s.Get("vram", "auto"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out limit)) env["VICTORY_VRAM_BUDGET_MB"] = ((int)(limit * 1024)).ToString();
             string textures = s.Get("textures", "auto");
             // (auto was "on demand under 11 GB" until 2026-11-28: on a 6 GB card it left a first scene's textures and
             // models missing, ~19,600 waiting; off, as the layer's default, they load)
